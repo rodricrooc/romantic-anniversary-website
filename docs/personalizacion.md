@@ -10,4 +10,6 @@
 Do not use the countdown as a security mechanism. Host personal versions privately.
 
 ## Word search and letter
-`word-search.js` defines the 10×10 puzzle and selection logic. `keepsakes.css` styles the hand-drawn puzzle and editorial lily letter. Edit the letter in `#mensaje` in `frontend/index.html`; its text is real HTML. The public lily artwork is a generic local SVG illustration. The Spotify player is optional and requires internet.
+`word-search.js` defines the 9×10 puzzle, four hidden words and selection logic. Keep `WORD_GRID`, `WORD_ROWS`, `WORD_SIZE`, and `WORDS` consistent if you customize the puzzle. The four drawn hearts fill with each unique match and empty on reset. The completion message is editable in `.word-complete`. `keepsakes.css` styles the hand-drawn puzzle and editorial lily letter. Edit the letter in `#mensaje` in `frontend/index.html`; its text is real HTML. The public lily artwork is a generic local SVG illustration. The Spotify player is optional and requires internet.
+
+The closing poster animates on entry; the envelope floats while visible and briefly lifts with a heart burst before opening the letter. Motion is disabled when the visitor requests reduced motion. The public template uses its own generic local envelope and lily artwork; no private photos or personal letter text are copied.

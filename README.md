@@ -37,8 +37,8 @@ See [Customization](docs/personalizacion.md), [Architecture](docs/arquitectura.m
 The countdown and question are visual interactions, not authentication. Never commit personal photos, videos or secrets to a public repository. Use a private copy and protected hosting for personal memories. This template contains only generic illustrations and example content, not the private project's media. Google Fonts are optional; local system fonts provide fallback. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The MIT license applies to original contributions only; third-party assets and code remain subject to their own terms.
 
 ## Latest additions
-- Interactive romantic word search: find MI, PERSONA, FAVORITA and SIEMPRE using pointer, touch or keyboard.
-- Editorial lily love letter with cream paper, wine-pink layout, floral stamp and editable calligraphy.
+- Hand-drawn 9×10 word search with a hidden romantic phrase, animated ink highlights, floating hearts and four hearts that fill as you find the words. A final celebration reveals the message. Supports pointer, touch and keyboard.
+- Editorial lily love letter with cream paper, wine-pink layout, floral stamp and editable calligraphy. Its closing poster has staggered typography, a floating envelope, a heart burst on opening and a smooth letter reveal. Animations respect reduced-motion preferences.
 - Official Spotify embed for the selected example track via **Escuchar aquí**. Playback depends on Spotify availability and account; no audio files are included.
 
 The public template uses generic photos, original SVG illustrations and example tracks, rather than the private project's personal content or third-party reference image.

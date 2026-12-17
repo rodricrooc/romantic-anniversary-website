@@ -619,17 +619,43 @@ function setUpAlbum() {
   showSpread(0);
 }
 
+function setUpLetterPoster(){
+  const poster=document.querySelector('#carta .poster');
+  if(!poster)return;
+  if(!('IntersectionObserver' in window)){poster.classList.add('poster-in-view','poster-entered');return;}
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      poster.classList.toggle('poster-in-view',entry.isIntersecting);
+      if(entry.isIntersecting&&!poster.classList.contains('poster-entered'))poster.classList.add('poster-entered');
+    }
+  },{threshold:0.12});
+  observer.observe(poster);
+}
+
 function setUpLetter() {
+  setUpLetterPoster();
   const dialog = document.querySelector('.letter-dialog');
   if (typeof dialog.showModal !== 'function') return;
   const letter = document.querySelector('#mensaje');
   dialog.append(letter);
+  const poster=document.querySelector('#carta .poster');
+  let opening=false;
+  function openLetter(){
+    opening=false;
+    poster?.classList.remove('poster-opening');
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+  }
   document.querySelectorAll('[data-letter]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       event.preventDefault();
-      if (!dialog.open) dialog.showModal();
-      dialog.scrollTop = 0;
+      if(dialog.open||opening)return;
+      if(reducedMotion.matches||!poster){openLetter();return;}
+      opening=true;
+      poster.classList.add('poster-opening');
+      // A short envelope lift precedes the modal; the artwork is a single image.
+      window.setTimeout(openLetter,420);
     });
   });
   dialog.querySelector('.dismiss').addEventListener('click', () => dialog.close());
@@ -639,7 +665,7 @@ function setUpLetter() {
     if (event.clientX < rect.left || event.clientX > rect.right ||
         event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-  if (location.hash === '#mensaje') dialog.showModal();
+  if (location.hash === '#mensaje') openLetter();
 }
 
 // Both fades use the same visible time as the rising edge of the heart.
