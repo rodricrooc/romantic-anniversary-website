@@ -1,0 +1,81 @@
+/* Keepsakes: aged handwritten letter and a hand-drawn puzzle card. */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600&family=Kalam:wght@300;400&display=swap');
+:root { --hand: "Caveat","Segoe Print","Bradley Hand",cursive; --hand-body: "Kalam","Segoe Print","Bradley Hand",cursive; }
+.letter-dialog { width:min(680px,calc(100% - 22px)); background:transparent; box-shadow:none; overflow-y:auto; scrollbar-width:thin; padding:8px; }
+.letter-dialog .dismiss { background:#eed6aa; color:#603c30; border:1px solid #9b6f49; border-radius:50%; top:7px; right:0; margin:0 5px -44px auto; }
+.paper { position:relative; isolation:isolate; width:100%; max-width:660px; min-height: min(700px, 90vw); padding:clamp(54px,10%,82px) clamp(28px,9%,64px) clamp(70px,12%,105px) clamp(80px,29%,185px); color:#3b2a20; background:transparent; font:400 clamp(19px,3.8vw,26px)/1.36 var(--hand-body); filter:drop-shadow(0 14px 21px #1a080a69); }
+.paper::before { content:""; position:absolute; inset:0; z-index:-2; background:var(--paper); }
+.paper-decoration { position:absolute; left:2%; bottom:4%; top:18%; width:33%; z-index:-1; background:none; pointer-events:none; }
+.letter-ink { position:relative; z-index:1; overflow-wrap:break-word; }
+.paper h2 { font:500 clamp(35px,6.8vw,54px)/1.02 var(--hand); margin:0 0 25px; letter-spacing:0; }
+.paper p+p { margin-top:1em; }
+.paper .signed { color:#503225; text-align:right; margin-top:1.4em; font:500 clamp(28px,5.8vw,43px)/1.1 var(--hand); }
+.word-keepsake { background:var(--paper); padding:clamp(45px,8vw,100px) 16px; color:#332821; }
+.word-sheet { position:relative; isolation:isolate; width:min(100%,570px); margin:0 auto; padding:clamp(26px,6vw,52px) clamp(16px,5vw,42px); background:linear-gradient(102deg,#ece9df,#fffcf3 7%,#fdf9ee 94%,#eae3d6); box-shadow:8px 12px 28px #402b2829, inset 3px 0 7px #775f4b13; transform:rotate(-1deg); font-family:var(--hand-body); text-align:center; }
+.word-sheet h2 { font:500 clamp(52px,10vw,84px)/.95 var(--hand); margin:0; letter-spacing:-.03em; transform:rotate(-2deg); }
+.word-targets { display:table; margin:14px auto; padding-left:1.15em; list-style:disc; text-align:left; font:400 clamp(18px,3.6vw,24px)/1.2 var(--hand-body); text-transform:uppercase; }
+.word-targets li.found { color:#922b3d; text-decoration:line-through; text-decoration-thickness:2px; }
+.word-help,.word-status { font:400 clamp(15px,2.7vw,19px)/1.4 var(--hand-body); margin:10px auto; }
+.word-hearts { width:100%; fill:none; stroke:#963744; stroke-width:3.3; stroke-linecap:round; stroke-linejoin:round; }
+.word-hearts-top { position:absolute; inset:60px 9% auto; width:82%; pointer-events:none; z-index:-1; }
+.word-hearts-bottom { display:block; width:75%; margin:15px auto 0; }
+.word-frame { position:relative; padding:5%; max-width:470px; margin:auto; }
+.word-scribble { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.scribble-pink { stroke:#c65b73; opacity:.48; stroke-width:5.2; }
+.scribble-dark { stroke:#62403b; stroke-width:1.1; opacity:.82; }
+.word-board { position:relative; aspect-ratio:1; touch-action:none; user-select:none; }
+.word-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); grid-template-rows:repeat(10,minmax(0,1fr)); width:100%; height:100%; }
+.word-cell { position:relative; border:0; padding:0; background:none; color:#302822; font:500 clamp(19px,5.8vw,33px)/1 var(--hand); cursor:pointer; display:grid; place-items:center; min-width:0; min-height:0; touch-action:none; }
+.word-cell:nth-child(3n) span { transform:rotate(-5deg); }
+.word-cell:nth-child(4n) span { transform:rotate(4deg); }
+.word-cell:focus-visible { outline:2px dashed #9f1834; outline-offset:-2px; border-radius:50%; z-index:2; }
+.word-cell[aria-pressed="true"] { color:#9f1834; }
+.word-marks { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; overflow:visible; }
+.word-marks path { fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.word-marks .marker-fill { stroke:#d96580; opacity:.2; stroke-width:clamp(17px,6vw,34px); }
+.word-marks .marker-outline { stroke:#963744; stroke-width:2; }
+.word-marks .marker-draft { stroke:#bd5971; stroke-width:2; stroke-dasharray:5 3; opacity:.8; }
+.word-complete { margin:12px auto; color:#922b3d; font:600 clamp(30px,6vw,47px)/1 var(--hand); }
+.word-reset { border:1px solid #963744; border-radius:50px; min-height:44px; padding:7px 17px; background:transparent; color:#963744; font:400 19px/1.1 var(--hand-body); cursor:pointer; }
+.word-reset:focus-visible { outline:2px solid #963744; outline-offset:3px; }
+@media(max-width:450px) { .paper { padding-left:29%; padding-right:7%; font-size:19px; } .word-sheet { transform:none; padding-inline:13px; } .word-hearts-top { top:53px; } }
+@media(prefers-reduced-motion:reduce) { .word-sheet { transform:none; } .letter-dialog[open] { animation:none; } }
+
+
+/* Editorial lily postcard: original floral demo artwork. Text remains selectable and editable. */
+.letter-dialog { width:min(736px,calc(100% - 16px)); padding:0; background:transparent; }
+.letter-dialog .dismiss { top:8px; margin:0 8px -44px auto; background:#ebebeb; color:#934b59; border-color:#934b59; }
+.paper.letter-editorial {
+  --letter-rose:#934b59;
+  --letter-ivory:#ebebeb;
+  --letter-script:"Allura","Segoe Script","Bradley Hand",cursive;
+  width:100%;max-width:736px;min-height:0;padding:0;aspect-ratio:auto;
+  background:var(--letter-ivory);color:#201b1b;filter:none;
+  font-family:var(--letter-script);
+}
+.paper.letter-editorial::before { content:none; }
+.editorial-cover { position:relative; aspect-ratio:736/579; background:linear-gradient(var(--letter-rose),var(--letter-rose)) center 3.8% / 95% 76% no-repeat,var(--letter-ivory); }
+.letter-editorial .editorial-cover { background: url("assets/art/lily-cover.svg") center / 100% 100% no-repeat; }
+.editorial-cover-caption { position:absolute; right:5%; bottom:8.5%; color:#793444; text-align:right; line-height:.9; font-size:clamp(22px,4.4vw,37px); }
+.editorial-cover-caption span { display:block; font-weight:600; }
+.editorial-cover-caption i { display:block; font-size:.9em; font-weight:400; padding-right:.15em; }
+.editorial-back { background:var(--letter-rose); padding:3.4% 2.45% 0; }
+.editorial-card { position:relative; background:var(--letter-ivory); padding:6% 6% 7%; min-height:340px; isolation:isolate; }
+.editorial-title { position:relative; z-index:1; width:75%; color:#171414; margin:0 0 6%; }
+.editorial-title p { font:400 clamp(22px,5.9vw,51px)/1.05 var(--serif); letter-spacing:-.045em; white-space:nowrap; }
+.editorial-title i { display:block; color:#793444; text-align:right; font:400 clamp(24px,5.3vw,46px)/.8 var(--letter-script); margin-top:-.05em; padding-right:3%; }
+.editorial-stamp,.editorial-flower { display:none; pointer-events:none; background-repeat:no-repeat; }
+.letter-editorial .editorial-stamp { display:block; position:absolute; top:4%; right:5%; width:16%; aspect-ratio:4/5; background:url("assets/art/lily-stamp.svg") center / contain no-repeat; }
+.letter-editorial .editorial-flower { display:block; position:absolute; bottom:4%; left:4%; width:21%; height:58%; background:url("assets/art/lily-stem.svg") center bottom / contain no-repeat; }
+.paper.letter-editorial .letter-ink { margin-left:25%; padding-top:3%; text-align:center; font:400 clamp(22px,3.8vw,32px)/1.12 var(--letter-script); }
+.paper.letter-editorial h2 { font:400 1.3em/1 var(--letter-script); color:#31232a; margin:0 0 .55em; letter-spacing:0; }
+.paper.letter-editorial p+p { margin-top:.65em; }
+.paper.letter-editorial .signed { color:#793444; font:400 1.22em/1.1 var(--letter-script); text-align:right; margin-top:.65em; }
+.editorial-footer { color:#fff2ed; padding:1.6% 0 2.8%; font:400 clamp(23px,4vw,35px)/1 var(--letter-script); }
+@media(max-width:450px) {
+ .editorial-card { min-height:0; padding:7% 5% 9%; }
+ .paper.letter-editorial .letter-ink { font-size:23px; margin-left:22%; }
+ .editorial-title { margin-bottom:8%; }
+ .letter-editorial .editorial-flower { width:20%;left:2.5%; }
+ .editorial-cover-caption { font-size:24px; }
+}

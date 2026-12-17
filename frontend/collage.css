@@ -1,0 +1,58 @@
+/* A wall-to-wall, asymmetric scrapbook on the note's warm cream canvas. */
+.memory-collage { position: relative; background: var(--paper); color: var(--red); }
+.memory-collage.is-animated { height: 205svh; }
+.collage-stage { position: relative; display: grid; place-items: center; height: 100svh; min-height: 330px; padding: 12px 2vw 48px; isolation: isolate; overflow: clip; }
+.memory-collage.is-animated .collage-stage { position: sticky; top: 0; }
+.collage-board { position: relative; width: 100%; height: 100%; min-height: 0; isolation: isolate; }
+.collage-board:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 8px; }
+.collage-defs { position: absolute; pointer-events: none; }
+.collage-photo { position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--h); margin: 0; padding: var(--pad,0); transform: translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--angle)); background: var(--frame,#fffdfa); border-radius: var(--radius,2px); box-shadow: var(--shadow,0 10px 25px #50263430); }
+.collage-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--crop,50% 50%); border-radius: inherit; }
+.collage-polaroid { --pad: clamp(4px,.75vw,10px); padding-bottom: clamp(12px,2vw,24px); }
+.collage-print { --pad: clamp(3px,.45vw,7px); }
+.collage-rounded { --radius: 15px; --pad: clamp(3px,.5vw,8px); }
+.collage-postcard { --radius: 12px; --pad: clamp(4px,.6vw,9px); }
+.collage-oval { --radius: 50%; --pad: clamp(3px,.5vw,8px); }
+.collage-heart { --frame: transparent; --shadow: none; }
+.collage-heart img { position: absolute; inset: 0; }
+.heart-base { opacity: var(--base-opacity,0); box-shadow: 0 6px 20px #50263433; }
+.heart-cut { clip-path: url(#collage-heart); opacity: var(--heart-opacity,1); }
+.collage-pause { position: absolute; z-index: 20; bottom: max(6px,env(safe-area-inset-bottom)); right: max(2vw,env(safe-area-inset-right)); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: var(--paper); color: var(--red); }
+.collage-pause svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.collage-photo[data-slot="1"] { --w: 28.999999999999996%; --h: 56.00000000000001%; --x: -68.96551724137932%; --y: -13.392857142857142%; --angle: -7deg; --crop: 50% 50%; z-index: 5; }
+.collage-photo[data-slot="2"] { --w: 30%; --h: 52%; --x: 53.333333333333336%; --y: -21.153846153846153%; --angle: 7deg; --crop: 50% 50%; z-index: 6; }
+.collage-photo[data-slot="3"] { --w: 37%; --h: 30%; --x: 35.13513513513514%; --y: 91.66666666666667%; --angle: 4deg; --crop: 50% 75%; z-index: 7; }
+.collage-photo[data-slot="4"] { --w: 24%; --h: 33%; --x: -152.08333333333331%; --y: -87.87878787878786%; --angle: -8deg; --crop: 15% 80%; z-index: 1; }
+.collage-photo[data-slot="5"] { --w: 28.000000000000004%; --h: 27%; --x: -14.285714285714285%; --y: -125.92592592592592%; --angle: 5deg; --crop: 75% 25%; z-index: 2; }
+.collage-photo[data-slot="6"] { --w: 24%; --h: 34%; --x: 152.08333333333331%; --y: -88.23529411764704%; --angle: 8deg; --crop: 25% 70%; z-index: 1; }
+.collage-photo[data-slot="7"] { --w: 25%; --h: 35%; --x: -144%; --y: 22.857142857142858%; --angle: 6deg; --crop: 30% 45%; z-index: 3; }
+.collage-photo[data-slot="8"] { --w: 24%; --h: 35%; --x: 152.08333333333331%; --y: 22.857142857142858%; --angle: -6deg; --crop: 85% 40%; z-index: 2; }
+.collage-photo[data-slot="9"] { --w: 24%; --h: 28.000000000000004%; --x: -150%; --y: 117.85714285714286%; --angle: -4deg; --crop: 80% 70%; z-index: 2; }
+.collage-photo[data-slot="10"] { --w: 25%; --h: 28.999999999999996%; --x: -30%; --y: 110.34482758620692%; --angle: 7deg; --crop: 40% 20%; z-index: 3; }
+.collage-photo[data-slot="11"] { --w: 24%; --h: 28.000000000000004%; --x: 150%; --y: 119.64285714285714%; --angle: -5deg; --crop: 80% 65%; z-index: 3; }
+.collage-photo[data-slot="12"] { --w: 23%; --h: 33%; --x: 2.1739130434782608%; --y: 22.727272727272727%; --angle: -9deg; --crop: 35% 20%; z-index: 8; }
+@media (max-width:650px) and (orientation:portrait) {
+ .collage-stage { padding-inline: 3vw; }
+ .collage-photo[data-slot="1"] { --w: 43%; --h: 28.999999999999996%; --x: -48.837209302325576%; --y: -72.41379310344827%; --angle: -7deg; }
+ .collage-photo[data-slot="2"] { --w: 48%; --h: 27%; --x: 45.833333333333336%; --y: -33.33333333333333%; --angle: 7deg; }
+ .collage-photo[data-slot="3"] { --w: 56.99999999999999%; --h: 25%; --x: 3.508771929824562%; --y: 124%; --angle: 4deg; }
+ .collage-photo[data-slot="4"] { --w: 30%; --h: 18%; --x: -106.66666666666667%; --y: -205.55555555555557%; --angle: -8deg; }
+ .collage-photo[data-slot="5"] { --w: 38%; --h: 20%; --x: 7.894736842105263%; --y: -182.5%; --angle: 5deg; }
+ .collage-photo[data-slot="6"] { --w: 27%; --h: 22%; --x: 125.92592592592592%; --y: -159.0909090909091%; --angle: 8deg; }
+ .collage-photo[data-slot="7"] { --w: 30%; --h: 24%; --x: -110.00000000000001%; --y: 12.5%; --angle: 6deg; }
+ .collage-photo[data-slot="8"] { --w: 37%; --h: 20%; --x: 78.37837837837837%; --y: 65%; --angle: -6deg; }
+ .collage-photo[data-slot="9"] { --w: 30%; --h: 22%; --x: -106.66666666666667%; --y: 136.36363636363635%; --angle: -4deg; }
+ .collage-photo[data-slot="10"] { --w: 36%; --h: 25%; --x: -5.555555555555556%; --y: 28.000000000000004%; --angle: 7deg; }
+ .collage-photo[data-slot="11"] { --w: 27%; --h: 22%; --x: 129.62962962962962%; --y: 163.63636363636363%; --angle: -5deg; }
+ .collage-photo[data-slot="12"] { --w: 28.999999999999996%; --h: 20%; --x: 13.793103448275865%; --y: -80%; --angle: -9deg; }
+}
+@media (max-height:480px) and (orientation:landscape) { .collage-stage { min-height:0; padding-block:8px 44px; } }
+@media (prefers-reduced-motion:reduce) { .memory-collage.is-animated { height:auto; } .memory-collage.is-animated .collage-stage { position:relative; } .collage-pause { display:none !important; } }
+
+/* Video tiles retain the existing frame, crop and photograph. */
+.collage-photo.has-video { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); }
+.collage-photo.has-video > img, .collage-photo.has-video > video { grid-area: 1 / 1; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--crop,50% 50%); border-radius: inherit; }
+.collage-photo.has-video > video { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.collage-photo.video-visible > video, .collage-photo.video-manual > video { opacity: 1; }
+.collage-photo.video-manual > video { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .collage-photo.has-video > video { transition: none; } }

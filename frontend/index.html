@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f8a4c7">
+  <title>Para ti — Cuaderno de recuerdos</title>
+  <meta name="description" content="Un cuaderno de fotos y una carta de amor para ti.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="collage.css">
+  <link rel="stylesheet" href="keepsakes.css">
+
+</head>
+<body>
+  <main class="countdown" aria-label="Cuenta regresiva">
+    <time class="sr-only">Fecha configurable de la sorpresa</time>
+    <h1><span>Ya falta</span><br><span>poquito.</span></h1>
+    <button class="remaining" type="button" aria-label="Animar los números" aria-describedby="tiempo-real">
+      <span aria-hidden="true"><b>--</b>días</span>
+      <span aria-hidden="true"><b>--</b>horas</span>
+      <span aria-hidden="true"><b>--</b>minutos</span>
+      <span aria-hidden="true"><b>--</b>segundos</span>
+    </button>
+    <span id="tiempo-real" class="sr-only" role="timer" aria-live="off"></span>
+    <noscript>Activa JavaScript para ver la cuenta regresiva y abrir la sorpresa.</noscript>
+  </main>
+  <dialog class="question" aria-labelledby="question-title">
+    <form method="dialog" autocomplete="off">
+      <img class="question-heart" src="assets/art/corazon.svg" width="920" height="920" alt="">
+      <h2 id="question-title">¿Cuánto <br>te amo?</h2>
+      <div class="answer">
+        <input type="text" aria-label="Tu respuesta" placeholder="Tu respuesta"
+          aria-describedby="answer-hint" autocapitalize="none" spellcheck="false"
+          enterkeyhint="go" autofocus>
+        <button type="submit" aria-label="Abrir la sorpresa">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12h17m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      <p id="answer-hint" role="status"></p>
+    </form>
+  </dialog>
+  <div class="heart-reveal" hidden role="status">
+    <span class="sr-only">Abriendo tu sorpresa…</span>
+    <svg viewBox="0 0 200 180" aria-hidden="true" fill="white">
+      <defs>
+        <path id="heart-shape" d="M100 180C86 168 0 110 0 56C0 24 24 0 55 0C75 0 91 11 100 27C109 11 125 0 145 0C176 0 200 24 200 56C200 110 114 168 100 180Z"/>
+      </defs>
+      <use href="#heart-shape" opacity=".26"/>
+      <use href="#heart-shape" class="heart-fill"/>
+    </svg>
+  </div>
+  <a class="skip" href="#contenido" hidden>Saltar al contenido</a>
+  <main id="contenido" tabindex="-1" hidden>
+    <section class="story" id="inicio" aria-labelledby="cover-title">
+      <div class="cover">
+        <div class="blush" aria-hidden="true"></div>
+        <header class="mast">
+          <a class="signature" href="#inicio" aria-label="Tú y yo, inicio"><span aria-hidden="true" class="brand-hearts">♥<i>♥</i></span>Tú + yo</a>
+          <nav class="chapters" aria-label="Capítulos del cuaderno">
+            <a href="#recuerdos">Recuerdos</a>
+            <a href="#canciones">Música</a>
+            <a href="#detalles">Pequeñas cosas</a>
+          </nav>
+          <a class="direct" href="#carta">Ir a la carta <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="cover-art">
+          <h1 id="cover-title">PARA TI</h1>
+          <img class="crystal-heart" src="assets/art/corazon.svg" width="920" height="920" alt="" fetchpriority="high">
+        </div>
+
+        <div class="wheel" aria-hidden="true">
+          <svg class="story-motto" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+            <defs><path id="motto-arc" d="M 90 290 A 410 410 0 0 1 910 290"/></defs>
+            <g class="story-motto-ring">
+              <g><text text-anchor="middle"><textPath href="#motto-arc" startOffset="50%" lengthAdjust="spacingAndGlyphs">DE TODOS LOS LUGARES,</textPath></text></g>
+              <g><text text-anchor="middle"><textPath href="#motto-arc" startOffset="50%" lengthAdjust="spacingAndGlyphs">SIEMPRE ELEGIRÍA</textPath></text></g>
+              <g><text text-anchor="middle"><textPath href="#motto-arc" startOffset="50%" lengthAdjust="spacingAndGlyphs">EL QUE COMPARTO CONTIGO.</textPath></text></g>
+            </g>
+          </svg>
+        </div>
+        <p class="sr-only">De todos los lugares, siempre elegiría el que comparto contigo. Dos corazones se acercan hasta darse un beso.</p>
+        <div class="cast" aria-hidden="true">
+          <div class="figure pucca">
+            <img class="greeting" src="assets/art/corazon-izquierdo-saludo.svg" width="768" height="1024" alt="" fetchpriority="high">
+            <img class="kiss" src="assets/art/corazon-izquierdo-beso.svg" width="768" height="1024" alt="">
+          </div>
+          <div class="figure garu">
+            <img class="greeting" src="assets/art/corazon-derecho-saludo.svg" width="768" height="1024" alt="" fetchpriority="high">
+            <img class="kiss" src="assets/art/corazon-derecho-beso.svg" width="768" height="1024" alt="">
+          </div>
+          <div class="sparks">
+            <img src="assets/art/corazon.svg" alt="" width="920" height="920">
+            <img src="assets/art/corazon.svg" alt="" width="920" height="920">
+            <img src="assets/art/corazon.svg" alt="" width="920" height="920">
+          </div>
+        </div>
+        <div class="story-caption">
+          <p class="story-motto-static" aria-hidden="true">De todos los lugares, siempre elegiría el que comparto contigo.</p>
+          <a class="story-link" href="#recuerdos">
+            <span class="story-label">Ver nuestros recuerdos</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <div class="kiss-stop" id="beso" aria-hidden="true"></div>
+    </section>
+
+    <section class="album" id="recuerdos" aria-labelledby="album-title" tabindex="-1">
+      <div class="section-wrap">
+        <div class="album-head">
+          <div><p class="kicker">Cuaderno de recuerdos</p><h2 id="album-title">Nosotros<span>.</span></h2></div>
+        </div>
+        <div class="spreads" id="fotos" tabindex="0" role="group" aria-label="Álbum de recuerdos" aria-describedby="album-help">
+          <figure class="spread is-current">
+            <div class="print"><img src="assets/photos/paseos.svg" alt="Ilustración de ejemplo: primer recuerdo." loading="lazy"></div>
+            <figcaption><span class="plate">01 / Paseos</span><h3>Sin mirar<br><em>la hora.</em></h3><p>Me gusta caminar contigo. Siempre se me hace corto el camino de vuelta.</p></figcaption>
+          </figure>
+          <figure class="spread">
+            <div class="print"><img src="assets/photos/cafe.svg" alt="Ilustración de ejemplo: momento especial." loading="lazy"></div>
+            <figcaption><span class="plate">02 / Sobremesa</span><h3>Un café<br><em>más.</em></h3><p>Se enfría el café y seguimos hablando. Esa parte de la tarde es mi favorita.</p></figcaption>
+          </figure>
+          <figure class="spread">
+            <div class="print sunset"><img src="assets/photos/mar.svg" alt="Ilustración de ejemplo: día inolvidable." loading="lazy"></div>
+            <figcaption><span class="plate">03 / Junto al mar</span><h3>Hasta que<br><em>baje el sol.</em></h3><p>Si pudiera guardar un rato en el bolsillo, sería uno así. El mar de fondo y tú al lado.</p></figcaption>
+          </figure>
+        </div>
+        <p class="sr-only" id="album-help">Desliza la hoja o usa las flechas izquierda y derecha para cambiar de recuerdo.</p>
+        <div class="album-nav" role="group" hidden aria-label="Controles del álbum">
+          <button type="button" class="round" data-step="-1" aria-label="Foto anterior" aria-controls="fotos" disabled>←</button>
+          <span class="counter" aria-hidden="true">01 / 03</span>
+          <span class="sr-only" role="status" aria-atomic="true"></span>
+          <button type="button" class="round" data-step="1" aria-label="Foto siguiente" aria-controls="fotos">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="note" id="detalles" aria-labelledby="details-title">
+      <div class="note-inner">
+        <h2 class="kicker" id="details-title">Pequeñas cosas que adoro de ti</h2>
+        <p>Tu risa antes de contarme algo. <em>Cómo me buscas la mano.</em> La cara que pones cuando suena tu canción.</p>
+      </div>
+    </section>
+
+    <section class="memory-collage" id="collage" aria-label="Collage de nuestros recuerdos">
+      <div class="collage-stage">
+        <div class="collage-board" tabindex="0" role="group" aria-label="Fotografías y videos de nuestros momentos" aria-describedby="collage-help">
+          <svg class="collage-defs" width="0" height="0" aria-hidden="true"><defs><clipPath id="collage-heart" clipPathUnits="objectBoundingBox"><path d="M .5 .96 C .43 .88 .03 .61 .03 .31 C .03 .04 .34 -.02 .5 .22 C .66 -.02 .97 .04 .97 .31 C .97 .61 .57 .88 .5 .96 Z"/></clipPath></defs></svg>
+          <figure class="collage-photo collage-polaroid" data-slot="1" data-video="" data-video-label="Nuestro paseo"><img src="assets/photos/paseos.svg" alt="Ilustración de ejemplo: primer recuerdo." decoding="async"></figure>
+          <figure class="collage-photo collage-heart" data-slot="2"><img class="heart-base" src="assets/photos/cafe.svg" alt="Ilustración de ejemplo: momento especial." decoding="async"><img class="heart-cut" src="assets/photos/cafe.svg" alt="" aria-hidden="true" decoding="async"></figure>
+          <figure class="collage-photo collage-postcard" data-slot="3" data-video="" data-video-label="Un momento junto al mar"><img src="assets/photos/mar.svg" alt="Ilustración de ejemplo: día inolvidable." decoding="async"></figure>
+          <figure class="collage-photo collage-print" data-slot="4" aria-hidden="true"><img src="assets/photos/mar.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-rounded" data-slot="5" aria-hidden="true"><img src="assets/photos/paseos.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-polaroid" data-slot="6" aria-hidden="true"><img src="assets/photos/cafe.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-oval" data-slot="7" aria-hidden="true"><img src="assets/photos/paseos.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-print" data-slot="8" aria-hidden="true"><img src="assets/photos/mar.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-rounded" data-slot="9" aria-hidden="true"><img src="assets/photos/cafe.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-polaroid" data-slot="10" aria-hidden="true"><img src="assets/photos/mar.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-print" data-slot="11" aria-hidden="true"><img src="assets/photos/paseos.svg" alt="" decoding="async"></figure>
+          <figure class="collage-photo collage-rounded" data-slot="12" data-video="" data-video-label="Un momento juntos" aria-hidden="true"><img src="assets/photos/cafe.svg" alt="" decoding="async"></figure>
+        </div>
+        <p class="sr-only" id="collage-help">Desplázate hacia abajo para desplegar las fotos o hacia arriba para juntarlas. Los videos configurados se reproducen sin sonido al desplegarse. Pulsa espacio o Intro sobre el collage para pausar o continuar.</p>
+        <button class="collage-pause" type="button" aria-label="Pausar animación del collage" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+    </section>
+
+    <section class="music" id="canciones" aria-labelledby="music-title" aria-roledescription="carrusel">
+      <div class="music-head">
+        <h2 id="music-title">Nuestra <em>música.</em></h2>
+        <div class="music-tools">
+          <button type="button" class="music-pause" aria-label="Pausar animación" title="Pausar animación">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <button type="button" class="music-reset" aria-label="Reiniciar discos" title="Reiniciar discos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="record-stage" aria-label="Discos" role="group" aria-describedby="music-help">
+        <canvas class="discs" aria-hidden="true"></canvas>
+        <canvas class="doodles" aria-hidden="true"></canvas>
+      </div>
+      <p class="sr-only" id="music-help">Usa las flechas para elegir una canción. Toca el disco o pulsa espacio para ver su código QR.</p>
+      <div class="music-foot">
+        <div class="track-info" aria-live="polite" aria-atomic="true">
+          <h3></h3>
+          <p><span class="artist"></span><span class="track-count"></span></p>
+        </div>
+        <div class="record-controls">
+          <button type="button" class="track-prev" aria-label="Canción anterior">←</button>
+          <button type="button" class="track-flip" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c2 1 3 2.2 3 3.5 0 3-4.5 5.5-10 5.5S2 16.5 2 13.5 6.5 8 12 8h3m-4-4 4 4-4 4"/></svg>
+            <span>Dar vuelta</span>
+          </button>
+          <button type="button" class="track-next" aria-label="Canción siguiente">→</button>
+        </div>
+        <a class="track-link" target="_blank" rel="noopener noreferrer"><span>Abrir en Spotify</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="music-listen">
+        <button type="button" class="listen-toggle" aria-expanded="false" aria-controls="listen-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg><span>Escuchar aquí</span></button>
+        <div id="listen-panel" class="listen-panel" hidden>
+          <div class="listen-frame"></div>
+          <p>Escucha desde Spotify. Si solo aparece una vista previa, abre la canción completa en <a class="listen-external" target="_blank" rel="noopener noreferrer">Spotify ↗</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="word-keepsake" id="sopa" aria-labelledby="word-title">
+      <div class="word-sheet">
+        <svg class="word-hearts word-hearts-top" viewBox="0 0 300 68" aria-hidden="true"><path d="M34 54Q-2 14 18 13Q29 12 35 31Q46 -2 58 8Q68 20 34 54M254 52Q211 18 229 11Q244 8 251 27Q274 -2 285 10Q296 22 254 52"/></svg>
+        <h2 id="word-title">Tú eres...</h2>
+        <ul class="word-targets" aria-label="Palabras que debes encontrar"><li data-word="MI">mi</li><li data-word="PERSONA">persona</li><li data-word="FAVORITA">favorita</li><li data-word="SIEMPRE">siempre</li></ul>
+        <p class="word-help" id="word-help">Encuentra las cuatro palabras. Desliza sobre las letras o toca la primera y la última.</p>
+        <div class="word-frame">
+          <svg class="word-scribble" viewBox="0 0 360 360" preserveAspectRatio="none" aria-hidden="true">
+            <path class="scribble-pink" d="M9 17Q20 -1 35 17T65 17T95 17T125 17T155 17T185 17T215 17T245 17T275 17T305 17T335 17Q354 20 343 39T343 69T343 99T343 129T343 159T343 189T343 219T343 249T343 279T343 309T343 339Q340 358 320 343T290 343T260 343T230 343T200 343T170 343T140 343T110 343T80 343T50 343T20 343Q2 340 17 320T17 290T17 260T17 230T17 200T17 170T17 140T17 110T17 80T17 50T9 17Z"/>
+            <path class="scribble-dark" d="M5 23Q36 -4 53 19T95 18T135 18T175 18T215 18T255 18T295 18T345 12Q327 41 348 59T346 100T346 140T346 180T346 220T346 260T346 300T349 345Q320 331 302 349T262 346T222 346T182 346T142 346T102 346T62 346T12 349Q28 317 10 298T14 258T14 218T14 178T14 138T14 98T14 58T5 23Z"/>
+          </svg>
+          <div class="word-board" aria-describedby="word-help">
+            <svg class="word-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="word-grid" role="group" aria-label="Sopa de letras"></div>
+          </div>
+        </div>
+        <svg class="word-hearts word-hearts-bottom" viewBox="0 0 300 50" aria-hidden="true"><path d="M20 40Q-3 7 9 6Q17 5 20 19Q29 -1 38 6Q44 14 20 40M106 40Q83 7 95 6Q103 5 106 19Q115 -1 124 6Q130 14 106 40M192 40Q169 7 181 6Q189 5 192 19Q201 -1 210 6Q216 14 192 40M278 40Q255 7 267 6Q275 5 278 19Q287 -1 296 6Q302 14 278 40"/></svg>
+        <p class="word-status" role="status" aria-live="polite">0 de 4 palabras encontradas.</p>
+        <p class="word-complete" hidden>Y siempre lo serás. ♡</p>
+        <button class="word-reset" type="button">Volver a jugar</button>
+      </div>
+    </section>
+
+    <section class="closing" id="carta" aria-labelledby="letter-title">
+      <div class="poster">
+        <p class="kicker">La carta secreta</p>
+        <div class="poster-art">
+          <h2 id="letter-title">Con todo<br><i>mi amor.</i></h2>
+          <a class="seal-link" href="#mensaje" data-letter aria-label="Abrir el sobre secreto"><img src="assets/art/sobre.svg" width="800" height="533" alt=""></a>
+        </div>
+        <a class="button light" href="#mensaje" data-letter>Abrir mi carta <span aria-hidden="true">↗</span></a>
+      </div>
+      <footer class="foot"><a class="signature" href="#inicio">Tú + yo</a><a href="#inicio">Volver al inicio ↑</a></footer>
+    </section>
+
+    <article class="paper letter-editorial" id="mensaje" aria-labelledby="saludo">
+      <div class="editorial-cover">
+        <div class="editorial-cover-caption" aria-hidden="true"><span>To my dearest...</span><i>Para ti.</i></div>
+      </div>
+      <div class="editorial-back">
+        <div class="editorial-card">
+          <header class="editorial-title"><p>LOVE-LETTER’S</p><i>December</i></header>
+          <div class="editorial-stamp" aria-hidden="true"></div>
+          <div class="editorial-flower" aria-hidden="true"></div>
+          <div class="letter-ink">
+            <h2 id="saludo">Mi amor,</h2>
+            <p>Gracias por compartir tantos momentos conmigo. Este pequeño cuaderno guarda algunos de nuestros recuerdos favoritos.</p>
+            <p>Escribe aquí tu propio mensaje y haz que esta sorpresa sea única.</p>
+            <p class="signed">Con cariño.</p>
+          </div>
+        </div>
+        <div class="editorial-footer">Con todo mi amor...</div>
+      </div>
+    </article>
+    <dialog class="letter-dialog" aria-labelledby="saludo">
+      <button class="dismiss" type="button" aria-label="Cerrar carta">×</button>
+    </dialog>
+  </main>
+  <script src="assets/discos/three.min.js"></script>
+  <script src="assets/discos/qr.min.js"></script>
+  <script src="assets/discos/portadas.js"></script>
+  <script src="records.js"></script>
+  <script src="collage.js"></script>
+  <script src="word-search.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
